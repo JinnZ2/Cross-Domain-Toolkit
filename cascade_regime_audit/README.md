@@ -39,6 +39,10 @@ h* = 2 / √27 ≈ 0.3849      (H_SPINODAL)
 
 Override it if your normalized forcing uses a different scale.
 
+NEWER WORK 2026-12-29 (observable-alignment caveat; h* is model-structural): Morr, Börner, Terpstra & Kuehn, "Coherence of AMOC resilience across a model hierarchy" · arXiv:2612.29312v1 · 2026-12-17 · ABSTRACT; Chekroun & Lucarini, "Beyond Critical Slowing Down: Slow Modes, Extreme Tails, and Field Decoherence in Tipping Transitions" · arXiv:2607.11350v2 · 2026-09-27 · ABSTRACT
+relation: EXTENDS-AVAILABLE · OBSERVED
+scope: h* above is a property of the assumed cusp potential, not of the observed system. Morr et al. compute four resilience concepts (local resilience, convergence time, basin volume, minimal critical shock) across a four-model AMOC hierarchy: no measure changes in the same direction across all models, and measures disagree within the same model — so a threshold calibrated on one model need not transfer. Chekroun & Lucarini show a small localized albedo change can add a pair of folds, so a distance-to-tipping carries structural as well as statistical uncertainty. An executable check is beside this README: `examples/h_star_model_structure_2026-12-29.py` (M-move, WO-CURRENCY1C) perturbs the canonical potential by 5-10% and reports the fold moving 1-8%, with extra folds possible under asymmetric terms. Practical caveat: when instantiating the audit, align the chosen observables with the model class the spinodal was derived for, and state h* as model-structural. H_SPINODAL and all old code are unchanged; the canonical value above is kept as written.
+
 ## Why both, and how they combine
 
 The statistics and the structure fail in opposite directions, so the audit
